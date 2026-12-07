@@ -19,7 +19,7 @@ This also fires for stray whitespace inside conditional fragments like `{cond &&
 
 ### Build hangs or runs out of memory on large pages
 
-`ReactPDF.render` walks the tree synchronously and lays out every page in memory. If the PDF grows past ~50 image-heavy pages, set `NODE_OPTIONS=--max-old-space-size=4096 pnpm build`.
+Large documents can exhaust Node's available heap. If the error indicates a heap limit, try `NODE_OPTIONS=--max-old-space-size=4096 pnpm build` and reduce image sizes or split the document if needed.
 
 ### Font registration, loading, and weight fallback
 
@@ -82,7 +82,7 @@ Install poppler-utils:
 
 ### Exported PNGs look stale
 
-`scripts/export-pages.sh` runs `rm -f output/pages/page-*.png` before re-rendering, so stale files shouldn't persist. If they do, you may have files from a previous build with a different page count — check that the page numbers go up to the value `pdfinfo output/react-pdf-ai-builders-guide.pdf` reports.
+`scripts/export-pages.sh` removes matching `output/pages/page-*.png` files before re-rendering and checks the exported count against the PDF. Run `pnpm pipeline` to rebuild the PDF before exporting; `pnpm export` alone uses the existing PDF. If export fails, rerun it before inspecting the PNGs.
 
 ### Export fails with "react-pdf-ai-builders-guide.pdf not found"
 

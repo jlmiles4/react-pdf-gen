@@ -1,7 +1,7 @@
 # React-PDF Project — Claude Code Instructions
 
 ## Commands
-- **Build PDF:** `pnpm build` (syncs registry, then `tsx src/build.tsx` does a two-pass render: render → `pdftotext` extracts chapter page positions to `output/toc-positions.json` → render again so the TOC reflects them → `pdfinfo` validates uniform LETTER pages. Outputs `output/react-pdf-ai-builders-guide.pdf`; elapsed time varies by machine.)
+- **Build PDF:** `pnpm build` runs `tsx src/build.tsx`, which syncs the registry and does a two-pass render: render → `pdftotext` extracts chapter page positions to `output/toc-positions.json` → render again so the TOC reflects them → `pdfinfo` validates uniform LETTER pages. Outputs `output/react-pdf-ai-builders-guide.pdf`; elapsed time varies by machine.
 - **Sync Registry:** `pnpm sync` (regenerates `src/registry.ts` from `src/manifest.ts` + `src/pages/`)
 - **Export PNGs:** `pnpm export` (runs `scripts/export-pages.sh`, outputs to `output/pages/`)
 - **Full pipeline:** `pnpm pipeline` (build + export)
@@ -52,6 +52,11 @@
 3. Build and visually verify: `pnpm pipeline`.
 
 See `docs/guides/add-a-page.md` for full skeletons.
+
+## Documentation
+- Project documentation is indexed by [docs/README.md](docs/README.md); search `docs/CATALOG.md` for a subject before opening pages.
+- Put new pages in `docs/architecture/`, `docs/guides/`, `docs/reference/`, `docs/runbooks/`, or `docs/audits/`; keep only `README.md` and `CATALOG.md` at the docs root.
+- After changing `docs/`, run `python3 /Users/dad/.codex/skills/documentation/scripts/catalog.py docs` and `python3 /Users/dad/.codex/skills/documentation/scripts/check.py docs` from the project root.
 
 ## Image Viewing Limit
 Model APIs impose per-request image and payload limits that vary by model and provider. This project exports 78 page PNGs, so batch-reading them wastes context and may exceed the active platform's limits.

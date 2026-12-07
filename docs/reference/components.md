@@ -18,7 +18,7 @@ Every component lives in `src/components/` and is re-exported from `src/componen
 |---|---|---|---|---|
 | `children` | `ReactNode` | yes | — | |
 | `sectionTitle` | `string` | no | — | Right-aligned text in the page header |
-| `wrap` | `boolean` | no | `false` | Pass `true` only for a deliberate multi-page source component |
+| `wrap` | `boolean` | no | `false` | The build rejects a page count different from the registry length; split content into separate source pages |
 
 ### `ChapterTitle`
 
@@ -90,7 +90,7 @@ All use `wrap={false}`. Body text is rendered as a single `<Text>` with `styles.
 
 ### `CodeBlock`
 
-[`src/components/CodeBlock.tsx`](../../src/components/CodeBlock.tsx) — dark-navy block, Courier font, optional gold language label, syntax highlighting via `src/utils/syntaxHighlight.ts` (one language-agnostic JS/TS tokenizer; the `language` label is cosmetic — see [syntax-highlighting](syntax-highlighting.md)). Defaults to `wrap={false}`; keep each block within the vertical space left by the surrounding page content (a dedicated code-heavy page can fit substantially more than a block placed below several sections), or pass `wrap={true}` for a block that may legitimately span pages.
+[`src/components/CodeBlock.tsx`](../../src/components/CodeBlock.tsx) — dark-navy block, Courier font, optional gold language label, syntax highlighting via `src/utils/syntaxHighlight.ts` (one language-agnostic JS/TS tokenizer; the `language` label is cosmetic — see [syntax-highlighting](syntax-highlighting.md)). Defaults to `wrap={false}`; keep each block within the vertical space left by the surrounding page content. A `wrap={true}` block can break on a wrapping page, but this book's build enforces a total page count equal to the source-page count.
 
 ```tsx
 <CodeBlock language="tsx">{`const x = 1;`}</CodeBlock>
@@ -100,7 +100,7 @@ All use `wrap={false}`. Body text is rendered as a single `<Text>` with `styles.
 |---|---|---|---|
 | `children` | `string` | yes | The literal source. Pass as a template string. |
 | `language` | `string` | no | Free-text label rendered in gold above the block |
-| `wrap` | `boolean` | no | Defaults to `false` so the block can't split across pages; pass `true` for a block that may legitimately span pages |
+| `wrap` | `boolean` | no | Defaults to `false`; `true` permits splitting when the enclosing page wraps |
 
 ## Lists and tables
 

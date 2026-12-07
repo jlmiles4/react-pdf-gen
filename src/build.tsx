@@ -179,9 +179,8 @@ function checkPageSizes(registryPageCount: number): void {
 export async function buildPdf(): Promise<void> {
   checkPopplerTools();
 
-  // Regenerate the registry before anything imports it. `pnpm build` also
-  // chains `pnpm sync`, but running `tsx src/build.tsx` directly must not be
-  // able to render a stale page list.
+  // Regenerate the registry before anything imports it, including when the
+  // build is invoked directly with `tsx src/build.tsx`.
   sync();
 
   console.log('Building PDF...');

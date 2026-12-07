@@ -7,8 +7,8 @@ All commands run from the project root. Package manager: `pnpm` (declared in `pa
 Runs `tsx src/build.tsx`, which calls `sync()` itself before importing the
 registry (so running the script directly can never render a stale page list):
 
-1. `pnpm sync` regenerates `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree.
-2. `tsx src/build.tsx` does a **two-pass render**: render → `pdftotext -layout` extracts each `CHAPTER NN` title page position into `output/toc-positions.json` → render again so the TOC reflects the positions → re-extract to verify no position shifted between passes.
+1. `sync()` regenerates `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree if needed.
+2. The build does a **two-pass render**: render → `pdftotext -layout` extracts each `CHAPTER NN` title page position into `output/toc-positions.json` → render again so the TOC reflects the positions → re-extract to verify no position shifted between passes. After validation, the temporary PDF is renamed to the output path.
 
 Logs (example; size and elapsed time vary):
 
@@ -19,7 +19,7 @@ PDF generated: /abs/path/output/react-pdf-ai-builders-guide.pdf
 Size: 0.28 MB | Time: 12345ms
 ```
 
-Exits 1 on render failure, an incomplete or ambiguous TOC map (a chapter marker missing, or found on more than one page), chapter positions shifting between the two passes, a rendered page count that differs from the registry length (each page file must render exactly one PDF page), or any page whose `pdfinfo` dimensions differ from uniform LETTER size. Creates `output/` if it doesn't exist and does not clean previous PNGs. Requires both `pdftotext` and `pdfinfo` (from poppler-utils) on PATH.
+Exits 1 on render failure, an incomplete or ambiguous TOC map (a chapter marker missing, or found on more than one page), chapter positions shifting between the two passes, a rendered page count that differs from the registry length, or any page whose `pdfinfo` dimensions differ from uniform LETTER size. The count check supports the one-page-per-source-file convention but does not verify each file separately. Creates `output/` if it doesn't exist and does not clean previous PNGs. Requires both `pdftotext` and `pdfinfo` (from poppler-utils) on PATH.
 
 ## `pnpm sync`
 
@@ -50,3 +50,7 @@ Runs `tsx watch` on `scripts/dev.ts` with the source tree and authored Markdown 
 ## `pnpm typecheck`
 
 Runs `pnpm sync && tsc --noEmit`. Regenerates `src/registry.ts` first (so the auto-generated, gitignored registry type-checks), then runs the TypeScript compiler in no-emit mode against `tsconfig.json`. `tsx` only transpiles on the fly and never type-checks, so this is the command that actually catches type errors — run it before committing. No separate manual `tsc` invocation is needed.
+
+## `pnpm test`
+
+Runs `tsx --test tests/**/*.test.ts`, covering Markdown parsing, syntax highlighting, and manifest invariants.

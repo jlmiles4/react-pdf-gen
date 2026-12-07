@@ -25,14 +25,16 @@ The shipped PDF is not currently tagged for screen readers or PDF/UA compliance.
 
 ## Documentation
 
+The complete documentation index is [docs/README.md](docs/README.md).
+
 - Architecture
   - [Overview](docs/architecture/overview.md) — how pages, components, and the registry fit together
   - [Page anatomy](docs/architecture/page-anatomy.md) — what a page file looks like, multi-file chapters, chrome pages
   - [Design system](docs/architecture/design-system.md) — token shapes, shared styles, font registration, conventions
 - Build
-  - [Pipeline](docs/build/pipeline.md) — sync → two-pass render, clickable TOC wiring, and PNG export
-  - [Registry sync](docs/build/registry-sync.md) — `scripts/sync-project.ts`, how `manifest.ts` + the pages tree become `registry.ts`
-  - [Pagination and layout](docs/build/pagination.md) — `wrap={false}`, `minPresenceAhead`, fixed headers, orphan avoidance
+  - [Pipeline](docs/architecture/build/pipeline.md) — sync → two-pass render, clickable TOC wiring, and PNG export
+  - [Registry sync](docs/architecture/build/registry-sync.md) — `scripts/sync-project.ts`, how `manifest.ts` + the pages tree become `registry.ts`
+  - [Pagination and layout](docs/architecture/build/pagination.md) — `wrap={false}`, `minPresenceAhead`, fixed headers, orphan avoidance
 - Guides
   - [Add a page](docs/guides/add-a-page.md) — step-by-step for adding a new chapter or content page
   - [Markdown content](docs/guides/markdown-content.md) — `MarkdownRenderer`, supported syntax, when to reach for it
