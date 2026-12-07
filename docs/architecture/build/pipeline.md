@@ -6,6 +6,8 @@ End-to-end: TSX components → PDF file → PNG pages.
 
 `pnpm build` runs `tsx src/build.tsx`. The build calls sync before loading the document, regenerating `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree, then renders twice so the TOC can show real page numbers.
 
+Only one build can write the shared output at a time. The build acquires `output/.build.lock` before syncing or rendering; a second build fails instead of touching the active build's temporary PDF or TOC positions. See [lock recovery](../../guides/troubleshooting.md#build-lock-exists) if a lock remains after a crash.
+
 ```ts
 sync();                                    // before importing Document and registry
 const { EbookDocument } = await loadDocument(); // Document imports ./fonts

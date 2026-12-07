@@ -53,4 +53,4 @@ Runs `pnpm sync && tsc --noEmit`. Regenerates `src/registry.ts` first (so the au
 
 ## `pnpm test`
 
-Runs `tsx --test tests/**/*.test.ts`, covering Markdown parsing, syntax highlighting, and manifest invariants.
+Runs `tsx --test tests/**/*.test.ts`, covering Markdown parsing, syntax highlighting, manifest and registry invariants, build failure handling, and PNG export. Integration tests use temporary project copies and require Poppler (`pdftotext`, `pdfinfo`, and `pdftoppm`).

@@ -5,7 +5,7 @@
 - **Sync Registry:** `pnpm sync` (regenerates `src/registry.ts` from `src/manifest.ts` + `src/pages/`)
 - **Export PNGs:** `pnpm export` (runs `scripts/export-pages.sh`, outputs to `output/pages/`)
 - **Full pipeline:** `pnpm pipeline` (build + export)
-- **Tests:** `pnpm test` (focused parser and manifest invariants)
+- **Tests:** `pnpm test` (parser, registry, build, and export regressions; requires Poppler)
 - **Typecheck:** `pnpm typecheck` (sync, then `tsc --noEmit`)
 - **Dev watch:** `pnpm dev`
 
