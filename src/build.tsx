@@ -7,14 +7,13 @@
  * Two-pass: pass 1 renders the PDF, then `pdftotext` extracts the page where
  * each "CHAPTER NN" title page lands. Those positions get written to
  * output/toc-positions.json. Pass 2 re-renders so the TOC reflects them. The
- * TOC reserves its page-number column on both passes, so layout is identical
- * across passes and pass-1 positions remain valid for pass-2 — and the build
- * re-extracts after pass 2 to verify that invariant rather than assume it.
+ * TOC reserves its page-number column on both passes. The build re-extracts
+ * chapter positions after pass 2 and rejects any change.
  *
  * Both passes render to a temp file and every guard inspects that file. Only a
  * fully validated PDF is renamed onto the tracked deliverable, so a failed or
- * interrupted build leaves the last good book in place instead of a
- * half-written or wrong-TOC one.
+ * interruption before promotion leaves the last good book in place instead of
+ * a half-written or wrong-TOC one.
  *
  * buildPdf() calls sync() itself and only then imports the registry, so a
  * direct `tsx src/build.tsx` can never render a stale page list.
@@ -28,6 +27,7 @@ import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { sync } from '../scripts/sync-project';
 import { MANIFEST } from './manifest';
+import { withBuildLock } from './buildLock';
 
 const OUTPUT_DIR = path.resolve(__dirname, '../output');
 const OUTPUT_FILE = path.join(OUTPUT_DIR, 'react-pdf-ai-builders-guide.pdf');
@@ -40,17 +40,6 @@ const BUILD_FILE = path.join(OUTPUT_DIR, '.build.tmp.pdf');
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 }
-
-// Every guard exits the process directly, so clean up on the way out rather
-// than threading try/finally through each one. After a successful promotion
-// the temp file is already gone and this is a no-op.
-process.on('exit', () => {
-  try {
-    fs.rmSync(BUILD_FILE, { force: true });
-  } catch {
-    // Best effort — a leftover temp file is ignored by git and overwritten next build.
-  }
-});
 
 /**
  * Imported only after sync() has regenerated the registry — a static import
@@ -177,6 +166,11 @@ function checkPageSizes(registryPageCount: number): void {
 }
 
 export async function buildPdf(): Promise<void> {
+  await withBuildLock(OUTPUT_DIR, BUILD_FILE, buildPdfUnlocked);
+}
+
+async function buildPdfUnlocked(signal: AbortSignal): Promise<void> {
+  signal.throwIfAborted();
   checkPopplerTools();
 
   // Regenerate the registry before anything imports it, including when the
@@ -187,8 +181,10 @@ export async function buildPdf(): Promise<void> {
   const start = Date.now();
 
   const { EbookDocument, pageCount: registryPageCount } = await loadDocument();
+  signal.throwIfAborted();
 
   await renderPdf(EbookDocument);
+  signal.throwIfAborted();
 
   const { positions, ambiguous } = extractTocPositions();
   console.log(`TOC positions: ${Object.keys(positions).length} chapters mapped`);
@@ -220,6 +216,7 @@ export async function buildPdf(): Promise<void> {
   fs.writeFileSync(POSITIONS_FILE, JSON.stringify(positions, null, 2) + '\n');
 
   await renderPdf(EbookDocument);
+  signal.throwIfAborted();
 
   // The pass-1 positions are only valid for pass 2 if the TOC's layout doesn't
   // depend on the page-number text (fixed-width column, wrap={false}). Verify
@@ -234,6 +231,10 @@ export async function buildPdf(): Promise<void> {
   }
 
   checkPageSizes(registryPageCount);
+
+  // Deliver signals received during synchronous validation before promotion.
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  signal.throwIfAborted();
 
   // Every guard has passed, so this build is safe to ship. Promote it in one
   // atomic rename; until this line the tracked deliverable is untouched.
