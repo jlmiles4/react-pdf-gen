@@ -11,15 +11,15 @@
 
 ## How a line is tokenized
 
-`tokenize(code)` splits on `\n` and scans each line left-to-right with a single combined regex (`TOKEN_RE`), **first match wins**; any gap between matches becomes `default` text. A `/*` comment or backtick template literal left open at end-of-line is tracked, and following lines are colored until its closer. The seven token types, in match priority:
+`tokenize(code)` splits on `\n` and scans each line left-to-right with a single combined regex (`TOKEN_RE`), **first match wins**; any gap between matches becomes `default` text. A `/*` comment or backtick template literal left open at end-of-line is tracked, and following lines are colored until its closer. The six pattern groups below produce seven token types; a word is classified as either `keyword` or `default`.
 
 | # | Token type | What matches | Example |
 |---|---|---|---|
 | 1 | `comment` | `// to end of line`, or `/* ... */` | `// note`, `/* block */` |
 | 2 | `string` | `'...'`, `"..."`, or `` `...` `` (with `\` escapes) | `'hi'`, `` `tpl` `` |
-| 3 | `keyword` / `default` | a word (`[a-zA-Z_$][a-zA-Z0-9_$]*`); `keyword` if it's in the keyword set, else `default` | `const` → keyword; `foo` → default |
+| 3 | `keyword` / `default` | a word (`\b[a-zA-Z_$][a-zA-Z0-9_$]*\b`); `keyword` if it's in the keyword set, else `default` | `const` → keyword; `foo` → default |
 | 4 | `tag` | a JSX open/close tag with an **uppercase initial**: `</?[A-Z][A-Za-z.]*` | `<ContentPage`, `</Table`, `<Icons.Check` |
-| 5 | `number` | `\d+\.?\d*` | `42`, `1.5` |
+| 5 | `number` | `\b\d+\.?\d*\b` | `42`, `1.5` |
 | 6 | `punctuation` | a run of `{}()[],.;=+-*/&|!<>?:` | `=>`, `({`, `);` |
 
 Blank lines render a single space so their line-height doesn't collapse ([`CodeBlock.tsx:36`](../../src/components/CodeBlock.tsx)).
