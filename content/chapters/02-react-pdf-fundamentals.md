@@ -307,9 +307,9 @@ For authenticated image URLs:
 
 ### Image sizing
 
-Without explicit dimensions, the image renders at its native pixel size (1 pixel = 1 point). A 1000x500 pixel image will be 1000x500 points – roughly 13.8 x 6.9 inches – which overflows a standard page.
+Without explicit dimensions, the layout engine sizes an image using its aspect ratio and available space. Set dimensions to control the space it occupies.
 
-Always set explicit dimensions or use `objectFit`:
+Set explicit dimensions and use `objectFit` to control how the image fills them:
 
 ```tsx
 <Image
