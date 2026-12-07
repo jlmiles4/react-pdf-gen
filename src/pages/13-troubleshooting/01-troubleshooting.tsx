@@ -27,7 +27,7 @@ const Page: React.FC = () => (
         The build reports an unregistered family or unreadable font file, or text uses a different weight than expected.
       </WarningBox>
       <Text style={styles.body}>
-        An unknown family or bad file path fails the build. For an unavailable weight, react-pdf selects the nearest registered weight. Helvetica is the default only when neither Text nor an ancestor sets fontFamily; this project's ContentPage inherits Inter from its Page style.
+        An unknown family or bad file path fails the build. For an unavailable weight, react-pdf applies directional fallback within the requested style. Helvetica is the default only when neither Text nor an ancestor sets fontFamily; this project's ContentPage inherits Inter from its Page style.
       </Text>
   </ContentPage>
 );

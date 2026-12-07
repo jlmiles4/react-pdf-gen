@@ -28,7 +28,7 @@ The symptom identifies the cause:
 1. An omitted `fontFamily` uses react-pdf's built-in Helvetica default.
 2. An unknown or mismatched `fontFamily` throws a "Font family not registered" build error. Keep the `src/fonts.ts` side-effect import before rendering.
 3. A path in `Font.register` that does not resolve fails while loading the font. Check that the `.ttf` file exists in `fonts/`.
-4. An unavailable `fontWeight` silently resolves to the nearest registered weight in the same family. Inter registers 400 / 500 / 600 / 700; use the project's weight tokens so the requested result is intentional.
+4. An unavailable `fontWeight` uses directional fallback among registered weights of the requested style. Inter registers 400 / 500 / 600 / 700 in normal style and 400 / 600 / 700 in italic; use the project's weight tokens so the requested result is intentional.
 
 To verify: open a content page in `output/pages/page-NN.png` and look for Helvetica's narrow letterforms versus Inter's wider ones.
 

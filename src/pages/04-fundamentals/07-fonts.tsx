@@ -19,12 +19,12 @@ Font.register({ family: 'Inter', fonts: [
 ] });  // + Medium 500 and italics in the real project`}</CodeBlock>
 
     <WarningBox label="Font Limitations">
-      Only TTF and WOFF formats work – OTF files and variable fonts are not supported. Missing styles fail; missing weights resolve to the nearest registered weight.
+      Only TTF and WOFF formats work – OTF files and variable fonts are not supported. Missing styles fail; missing weights use directional fallback within the requested style.
     </WarningBox>
 
     <SectionHeading>Using Registered Fonts</SectionHeading>
     <Text style={styles.body}>
-      Reference a registered family by name and request a weight or style. Register the variants you intend to use so nearest-weight fallback never changes the design unexpectedly.
+      Reference a registered family by name and request a weight or style. Register the variants you intend to use so weight fallback does not change the design unexpectedly.
     </Text>
     <Table
       headers={['Style', 'Resolves to', 'Common use']}
