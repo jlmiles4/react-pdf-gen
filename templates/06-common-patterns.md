@@ -158,7 +158,7 @@ import { Svg, Defs, LinearGradient, Stop, Rect } from '@react-pdf/renderer';
 ```
 
 ### Text Wrapping Around Images
-Float is not supported. Use side-by-side row:
+Use `float: 'left'` or `float: 'right'` to wrap sibling text around an image. Check for overlap: wrapping may be measured too short, so reserve height with `minHeight` when needed. For a fixed side-by-side layout instead, use a row:
 ```tsx
 <View style={{ flexDirection: 'row', gap: 16 }}>
   <Image src="photo.png" style={{ width: 120, height: 90 }} />
@@ -170,7 +170,6 @@ Float is not supported. Use side-by-side row:
 
 ### Not Supported (No Workaround)
 - CSS Grid (`grid-template-*`) — use flexbox with explicit widths
-- `float` / `clear` — use flexDirection: 'row'
 - `display: inline` / `block` / `table` — everything is flex
 - `box-shadow` / `text-shadow` — use borders (see above)
 - CSS animations / transitions — PDF is static

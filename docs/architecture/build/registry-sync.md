@@ -9,8 +9,8 @@ it by hand. `scripts/sync-project.ts` regenerates it from two inputs:
 2. **The `src/pages/` tree** — every `.tsx` file under `src/pages/`, found by a
    recursive directory walk.
 
-Run it with `pnpm sync` (also run automatically as the first half of
-`pnpm build`). It prints the page count it wrote.
+Run it with `pnpm sync` (also called by the build before loading the document).
+It prints the page count whether it writes a changed registry or finds it current.
 
 ## How the order is built
 
@@ -32,9 +32,10 @@ pin it at a fixed book position.
 
 ## Component identifiers
 
-Each relative path is converted to a unique import identifier by
-`toIdentifier()`: path segments are split on `/`, each segment is split on `-`
-and PascalCased, then the segments are joined with `_` and prefixed with `Page_`.
+Each relative path is converted to an import identifier by `toIdentifier()`:
+path segments are split on `/`, each segment is split on `-` and PascalCased,
+then the segments are joined with `_`, non-alphanumeric characters other than
+underscores are removed, and `Page_` is prefixed. Sync rejects collisions.
 For example `03-introduction/01-introduction` →
 `Page_03Introduction_01Introduction`.
 
@@ -67,4 +68,4 @@ see [pipeline](pipeline.md)).
   `entryPage: 'NN-new-chapter/00-title'`, then create `00-title.tsx` and
   `01-<chapter>.tsx` in that folder.
 
-See [add-a-page](../guides/add-a-page.md) for full skeletons.
+See [add-a-page](../../guides/add-a-page.md) for full skeletons.

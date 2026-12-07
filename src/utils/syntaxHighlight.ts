@@ -64,7 +64,7 @@ function scanLine(line: string): LineScan {
     } else if (match[2]) {
       tokens.push({ text: match[0], type: 'string' });
       // A backtick string with no closing backtick opens a multi-line template.
-      if (match[0][0] === '`' && (match[0].length === 1 || !match[0].endsWith('`'))) openBlock = 'template';
+      if (match[0][0] === '`' && findClosingBacktick(match[0].slice(1)) === -1) openBlock = 'template';
     } else if (match[3]) {
       const type = KEYWORDS.has(match[0]) ? 'keyword' : 'default';
       tokens.push({ text: match[0], type });

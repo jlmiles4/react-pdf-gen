@@ -48,7 +48,7 @@ Three edits.
 
 `entryPage` is the path to the chapter-divider file under `src/pages/` (no `.tsx` extension). Groups currently in use: `FOUNDATIONS`, `DESIGN_SYSTEM`, `CRAFT`, `SHIPPING`. To add a new group, append a `Group` entry to `MANIFEST` and add a `GROUP_CONFIG` entry in [`src/pages/02-toc/01-toc.tsx`](../../src/pages/02-toc/01-toc.tsx) to give it a badge color.
 
-The `16` dir prefix below is just the next free number after `15-conclusion` — sync pins the conclusion as the last page regardless of directory number, so the new chapter's actual book position comes from where you place its entry in the manifest, not from this dir number.
+The `16` dir prefix below is just the next free number after `15-conclusion` — sync pins the conclusion as the last page regardless of directory number, so the new chapter's actual book position comes from its manifest position. Append chapter `13` after chapter `12`: the manifest test requires chapter numbers to be sequential in manifest order. To insert a chapter earlier, renumber the following manifest entries and their matching divider numbers.
 
 **2. Create the divider file.** Path matches `entryPage`. It renders just `<ChapterTitle>`. Skeleton — matches [`src/pages/03-introduction/00-title.tsx`](../../src/pages/03-introduction/00-title.tsx):
 
@@ -81,11 +81,11 @@ pnpm pipeline
 
 This does, in order:
 
-1. `pnpm sync` regenerates `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree.
-2. `tsx src/build.tsx` pass 1 renders the PDF.
+1. `tsx src/build.tsx` calls `sync()` to regenerate `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree.
+2. Pass 1 renders a temporary PDF.
 3. `pdftotext -layout` finds where each `CHAPTER NN` title page landed; positions are written to `output/toc-positions.json`.
 4. Pass 2 re-renders so the TOC reflects the new page positions.
-5. `pdfinfo` verifies that every physical page is uniform LETTER size.
+5. The build rechecks chapter positions and uses `pdfinfo` to verify the page count and uniform LETTER sizes, then promotes the temporary PDF to the output path.
 6. `pnpm export` rasterizes to `output/pages/page-NN.png` at 200 DPI.
 
 You don't edit `Document.tsx` or `registry.ts` — both follow from the manifest plus the page files.
@@ -96,11 +96,11 @@ For a new chapter, also confirm its stable internal destination appears on the d
 pdfinfo -dests output/react-pdf-ai-builders-guide.pdf
 ```
 
-Then open the PDF and click the chapter's complete TOC row. The row should jump to the divider page, and that page should match the number printed in the TOC. See [Rendering pipeline: Clickable TOC wiring](../build/pipeline.md#clickable-toc-wiring) for the `Link`/`id` code pattern.
+Then open the PDF and click the chapter's complete TOC row. The row should jump to the divider page, and that page should match the number printed in the TOC. See [Rendering pipeline: Clickable TOC wiring](../architecture/build/pipeline.md#clickable-toc-wiring) for the `Link`/`id` code pattern.
 
 ## Visually verify
 
-Open the relevant PNG(s) in `output/pages/`. Check for:
+Open the relevant PNG(s) in `output/pages/`, and use a PDF viewer to test the TOC links. Check for:
 
 - No orphaned section headings (gold bar with the title pushed onto the next page alone)
 - Callouts and tables not split across page boundaries
@@ -111,12 +111,12 @@ Open the relevant PNG(s) in `output/pages/`. Check for:
 - Chapter title page shows the correct page number bottom-left
 - Content fits within one physical page when `wrap={false}` is set — overflow can enlarge the page box, and the build's `pdfinfo` guard rejects non-LETTER output; shorten the content or split it into a continuation file
 
-If a fixed page is balanced awkwardly, see [pagination](../build/pagination.md) — keep indivisible blocks at `wrap={false}`, then restructure content density or split the source page. `minPresenceAhead` can move headings only when the ancestor `<Page>` is allowed to wrap.
+If a fixed page is balanced awkwardly, see [pagination](../architecture/build/pagination.md) — keep indivisible blocks at `wrap={false}`, then restructure content density or split the source page. `minPresenceAhead` can move headings only when the ancestor `<Page>` is allowed to wrap.
 
 ## Conventions to keep
 
 - One source file = one PDF page. Set `wrap={false}` on `<ContentPage>` and split into a continuation file rather than letting one source file flow.
 - Import styles only from `../../styles/shared` and tokens only from `../../styles/theme`. Use named tokens for reusable decisions (`colors.accent[500]`, not `'#F0A000'`); a one-off structural dimension may use a named local constant rather than a literal scattered through JSX.
 - Reuse components from `src/components/`. If a visual pattern repeats, promote it to a component instead of duplicating local styles.
-- Pair every `fontFamily` with a `fontWeight` token (`fontWeight.regular`, `fontWeight.semibold`, `fontWeight.bold`) — never inline literals like `fontWeight: 700 as const`. An unavailable weight resolves to the nearest registered weight in the same family, so tokens keep the rendered hierarchy intentional.
-- Use SVG icons from `src/components/Icons.tsx` sized via `iconSize.*` tokens, never emoji — Inter doesn't ship emoji glyphs and `pdftoppm` won't pull them from the system.
+- Pair every `fontFamily` with a `fontWeight` token (`fontWeight.regular`, `fontWeight.semibold`, `fontWeight.bold`) — never inline literals like `fontWeight: 700 as const`. An unavailable weight uses directional fallback within the requested style, so tokens keep the rendered hierarchy intentional.
+- Use SVG icons from `src/components/Icons.tsx` sized via `iconSize.*` tokens; avoid emoji, whose appearance depends on available glyphs and the renderer.

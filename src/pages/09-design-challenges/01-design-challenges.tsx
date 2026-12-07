@@ -27,7 +27,7 @@ const Page: React.FC = () => (
 
       <BulletList items={[
         'Percentage heights in an unsized parent – they resolve against nothing and collapse',
-        'Floated or grid layouts – use flexbox rows and columns for normal flow',
+        'CSS Grid layouts – use flexbox rows and columns for normal flow',
         'position: "fixed" – no such style value; repetition comes from the fixed={true} prop',
         'Deeply nested Views chasing pixel-perfect alignment – flatten and let flex do the work',
       ]} />

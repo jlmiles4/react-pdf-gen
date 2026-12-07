@@ -3,18 +3,20 @@
 Index of the project docs. For the project overview, quick start, prerequisites,
 and repository layout, see the [root README](../README.md) — this file
 deliberately does not repeat them, so there is one copy to keep current.
+Search the generated [catalog](CATALOG.md) for page topics and headings.
 
-## Architecture
+## [Architecture](architecture/README.md)
 
 - [Overview](architecture/overview.md) — how pages, components, and the registry fit together
 - [Page anatomy](architecture/page-anatomy.md) — entry pages, continuation pages, chrome pages, the one-source-file-per-PDF-page convention
 - [Design system](architecture/design-system.md) — token shapes, shared styles, font registration, conventions
+- [GitHub workflows](architecture/github-workflows.md) — CI checks and tag-triggered PDF releases
 
 ## Build
 
-- [Pipeline](build/pipeline.md) — sync → two-pass render, clickable TOC wiring, and PNG export
-- [Registry sync](build/registry-sync.md) — `scripts/sync-project.ts`, how `manifest.ts` + the pages tree become `registry.ts`
-- [Pagination and layout](build/pagination.md) — `wrap={false}`, `minPresenceAhead`, fixed headers, orphan avoidance
+- [Pipeline](architecture/build/pipeline.md) — sync → two-pass render, clickable TOC wiring, and PNG export
+- [Registry sync](architecture/build/registry-sync.md) — `scripts/sync-project.ts`, how `manifest.ts` + the pages tree become `registry.ts`
+- [Pagination and layout](architecture/build/pagination.md) — `wrap={false}`, `minPresenceAhead`, fixed headers, orphan avoidance
 
 ## Guides
 

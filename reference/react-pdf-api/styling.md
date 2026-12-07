@@ -61,7 +61,7 @@ Pass an array to `style` to merge multiple style objects. Later items in the arr
 
 ## Layout: Flexbox First
 
-React-pdf uses flexbox for normal flow. Relative and absolute positioning are also supported, but there is no CSS Grid, floats, `display: inline`, or `display: table`.
+React-pdf uses flexbox for normal flow. Relative and absolute positioning and floats are supported, but CSS Grid, `display: inline`, and `display: table` are not.
 
 The default flex direction is `column` (not `row` like the web). This means children stack vertically by default.
 
@@ -470,7 +470,6 @@ Every element with debug enabled renders with a semi-transparent colored backgro
 | Feature | Status | Workaround |
 |---------|--------|------------|
 | CSS Grid | Not supported | Use flexbox rows and columns |
-| `float` | Not supported | Use flexbox |
 | `display: inline / block / table` | Not supported | Everything is flex by default |
 | `box-shadow` | Not supported | Use borders or SVG |
 | `text-shadow` | Not supported | Duplicate text with offset and lower opacity |

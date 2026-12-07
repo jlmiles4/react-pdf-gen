@@ -57,14 +57,14 @@ Inter is registered with seven `(weight, style)` variants pointing at `.ttf` fil
 
 Hyphenation is disabled globally with `Font.registerHyphenationCallback((word) => [word])`.
 
-`@react-pdf/renderer` uses an exact registered font weight when available and otherwise selects the nearest weight in the same family. Stick to the four registered Inter weights (400/500/600/700) so the result is deliberate. The `fontWeight` token only exposes 400/600/700 — Inter-Medium (500) is registered but has no token yet, so if you need Medium, extend the token (for example, add `medium: 500`) rather than hardcoding the literal. An unknown family or unreadable font path fails the build; Helvetica is the default only when `fontFamily` is omitted.
+`@react-pdf/renderer` uses an exact registered font weight when available and otherwise applies directional weight fallback within the requested style. A missing style can fail resolution. Stick to the registered Inter variants so the result is deliberate. The `fontWeight` token only exposes 400/600/700 — Inter-Medium (500) is registered but has no token yet, so if you need Medium, extend the token (for example, add `medium: 500`) rather than hardcoding the literal. An unknown family or unreadable font path fails the build; Helvetica is the default only when `fontFamily` is omitted.
 
 ## Conventions
 
 - **Pair `fontFamily` with `fontWeight`.** Inter is one family; weight alone selects the variant. `fonts.bodyBold` is `'Inter'` (same string as `fonts.body`) — boldness comes from `fontWeight: fontWeight.semibold` paired with it.
-- **Use `fontWeight` tokens, never inline literals.** Write `fontWeight: fontWeight.bold`, not `fontWeight: 700 as const`. The token set keeps requests aligned with `Font.register`; an unavailable weight resolves to the nearest registered weight and may change the intended hierarchy.
+- **Use `fontWeight` tokens, never inline literals.** Write `fontWeight: fontWeight.bold`, not `fontWeight: 700 as const`. The token set keeps requests aligned with `Font.register`; fallback for an unavailable weight may change the intended hierarchy.
 - **Never use Helvetica.** That's the react-pdf default if no font is set; check by looking at PNG output for telltale Helvetica letterforms.
-- **Color usage carries meaning** — `primary` for structure (headings, dark backgrounds), `accent` for emphasis (bars, bullets, callouts), `neutral` for body and chrome, `success/error/info/warning` only for status.
+- **Color usage carries meaning** — `primary` for structure (headings, dark backgrounds), `accent` for emphasis (bars, bullets, callouts), and `neutral` for body and chrome. Semantic colors signal status; the TOC also uses `success` and `info` for group badges.
 - **Core spacing is on a 4pt grid.** `micro` (1pt) and `xxs` (2pt) are intentional fine-adjustment exceptions; prefer composing named tokens (`spacing.xxs + spacing.micro`) over inventing a new value.
 - **Icon sizes go through `iconSize`.** `<CheckIcon size={iconSize.sm} />`, not `size={12}`. The presets are tuned for the 6 contexts icons appear in (inline body, callout label, showcase, etc.).
 - **No scattered design literals.** Reusable values belong in `theme.ts`; token composition (`spacing.lg + spacing.xs`) and structural anchors (`top: 0`, `flex: 1`) remain local. A unique dimension may use a named local constant, but hex codes, font sizes, and reusable padding values stay tokenized.
@@ -74,9 +74,9 @@ Hyphenation is disabled globally with `Font.registerHyphenationCallback((word) =
 The philosophy the token and component rules above serve:
 
 - **Consistency over creativity.** Every page should read as one document — same heading style, spacing, and callout patterns throughout. Reuse beats novelty.
-- **Whitespace is intentional.** Generous page margins (54pt horizontal, 60pt vertical) and at least `spacing.lg` (16pt) between sections. Pages should breathe, not feel cramped.
+- **Whitespace is intentional.** Content pages use 54pt horizontal and 60pt vertical margins; aim for at least `spacing.lg` (16pt) between sections. Pages should breathe, not feel cramped.
 - **Hierarchy through contrast, not size alone.** Three levels are enough — heading (`h2`, 20pt navy semibold), body (11pt slate regular), caption/label (8–9.5pt light gray). Color and weight carry the distinction.
 - **Components, not inline styles.** Every visual pattern is a component (see [components reference](../reference/components.md)); page files import and compose them rather than re-deriving styles locally.
 - **Tokens, not magic numbers.** Reusable design decisions come from `theme.ts` — see [Conventions](#conventions) above and [theme-tokens](../reference/theme-tokens.md).
 - **SVG icons, never emoji.** Vector-sharp, color-matched, and consistent across renderers.
-- **No orphans.** A callout, table, or heading stranded alone at the bottom of a page is a layout bug — add content above or restructure to fill the page. See [pagination](../build/pagination.md).
+- **No orphans.** A callout, table, or heading stranded alone at the bottom of a page is a layout bug — add content above or restructure to fill the page. See [pagination](build/pagination.md).

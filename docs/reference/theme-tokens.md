@@ -14,7 +14,7 @@ The concrete values for every token in [`src/styles/theme.ts`](../../src/styles/
 | `600` | `#243B6B` | |
 | `500` | `#2E4A82` | Primary brand |
 | `400` | `#4A6BA5` | |
-| `300` | `#6E8DC4` | Chapter subtitle, JSX tag syntax |
+| `300` | `#6E8DC4` | JSX tag syntax |
 | `200` | `#9BB3DB` | Code punctuation |
 | `100` | `#C8D6ED` | |
 | `50` | `#EDF1F8` | `InfoBox` background |
@@ -69,7 +69,7 @@ The concrete values for every token in [`src/styles/theme.ts`](../../src/styles/
 
 | Token | Size | Weight | Line height | Use |
 |---|---|---|---|---|
-| `display` | 36 | `bold` (700) | 1.1 | Cover title |
+| `display` | 36 | `bold` (700) | 1.1 | Cover title borrows its line height |
 | `h1` | 26 | `bold` (700) | `tight` (1.2) | Page-level (rare) |
 | `h2` | 20 | `semibold` (600) | 1.25 | Section headings |
 | `h3` | 16 | `semibold` (600) | 1.3 | Sub-section |
@@ -78,7 +78,7 @@ The concrete values for every token in [`src/styles/theme.ts`](../../src/styles/
 | `bodySmall` | 9.5 | `regular` (400) | `normal` (1.5) | Tables, secondary |
 | `caption` | 8.5 | `regular` (400) | `snug` (1.4) | Footer, fine print |
 | `code` | 9 | `regular` (400) | `normal` (1.5) | Code blocks (Courier) |
-| `codeSmall` | 8 | `regular` (400) | `snug` (1.4) | Inline code labels |
+| `codeSmall` | 8 | `regular` (400) | `snug` (1.4) | Code block language labels |
 
 `fontScale.*` holds the chrome sizes that don't fit the body scale: `coverTitle: 42`, `pageTitle: 32`, `sectionTitle: 18`, `subtitle: 15`, `contentTitle: 14`, `label: 12`, `bodyMedium: 10.5`, `labelSmall: 10`, `chromeLabel: 8` (header section title, footer/divider page numbers, cover bottom strip), `navSmall: 7.5`, `micro: 7`.
 
@@ -100,7 +100,7 @@ Multipliers for text outside the typography presets (e.g. local `StyleSheet` ent
 
 | Token | Value | Use |
 |---|---|---|
-| `tight` | 1.2 | Display/h1 — multi-line titles where stacking matters |
+| `tight` | 1.2 | h1 and chapter titles — multi-line titles where stacking matters |
 | `snug` | 1.4 | Captions, codeSmall, dense tabular text |
 | `normal` | 1.5 | bodySmall, code, table cells |
 | `relaxed` | 1.6 | body — primary reading text |
@@ -196,7 +196,7 @@ Tracking values for uppercase / tracked-out text.
 | Size | Width | Height | Use |
 |---|---|---|---|
 | `sm` | 32 | 3 | `SectionBanner` |
-| `md` | 48 | 3 | TOC heading, Conclusion divider |
+| `md` | 48 | 3 | TOC heading; Conclusion divider borrows its width |
 | `lg` | 60 | 4 | `ChapterTitle` |
 | `xl` | 64 | 4 | Cover, Conclusion hero |
 | `heading` | 4 | 22 | Vertical gold bar beside `SectionHeading` h2 |
@@ -207,7 +207,7 @@ Catch-all for layout constants that don't fit any other token bucket.
 
 | Field | Value | Use |
 |---|---|---|
-| `maxTextWidth` | 420 | Body-text max width (Conclusion CTA, ChapterTitle subtitle) |
+| `maxTextWidth` | 420 | Conclusion CTA; base for ChapterTitle subtitle width |
 | `maxHeroWidth` | 460 | Cover/ChapterTitle title block max width |
 | `bulletWrapperWidth` | 14 | `BulletList` dot column width |
 | `bulletDotSize` | 6 | `BulletList` SVG circle width/height |
@@ -230,7 +230,7 @@ Catch-all for layout constants that don't fit any other token bucket.
 | `keyword` | `#F5B733` | Reserved words |
 | `string` | `#7EC89F` | String literals |
 | `comment` | `#7A7A91` | Comments |
-| `tag` | `#6E8DC4` | JSX/HTML tags |
+| `tag` | `#6E8DC4` | Uppercase JSX tags |
 | `number` | `#F8CB66` | Number literals |
 | `punctuation` | `#9BB3DB` | Brackets, operators |
 | `default` | `#D0D0DB` | Base code text |

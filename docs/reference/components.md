@@ -6,7 +6,7 @@ Every component lives in `src/components/` and is re-exported from `src/componen
 
 ### `ContentPage`
 
-[`src/components/ContentPage.tsx`](../../src/components/ContentPage.tsx) — standard LETTER page with shared page styles, fixed `<Header>` and fixed `<Footer>`. The `wrap` prop is plumbed through to the underlying `<Page>` and defaults to `false`, enforcing the **one source file = one PDF page** convention. Non-wrapping overflow can enlarge the physical page box; the build's `pdfinfo` guard rejects any page that is not uniform LETTER size.
+[`src/components/ContentPage.tsx`](../../src/components/ContentPage.tsx) — standard LETTER page with shared page styles, fixed `<Header>` and fixed `<Footer>`. The `wrap` prop is plumbed through to the underlying `<Page>` and defaults to `false`, supporting the **one source file = one PDF page** convention. The build checks the total page count, not the output of each source file. Non-wrapping overflow can enlarge the physical page box; the build's `pdfinfo` guard rejects any page that is not uniform LETTER size.
 
 ```tsx
 <ContentPage sectionTitle="Introduction" wrap={false}>
@@ -18,7 +18,7 @@ Every component lives in `src/components/` and is re-exported from `src/componen
 |---|---|---|---|---|
 | `children` | `ReactNode` | yes | — | |
 | `sectionTitle` | `string` | no | — | Right-aligned text in the page header |
-| `wrap` | `boolean` | no | `false` | Pass `true` only for a deliberate multi-page source component |
+| `wrap` | `boolean` | no | `false` | The build rejects a page count different from the registry length; split content into separate source pages |
 
 ### `ChapterTitle`
 
@@ -90,7 +90,7 @@ All use `wrap={false}`. Body text is rendered as a single `<Text>` with `styles.
 
 ### `CodeBlock`
 
-[`src/components/CodeBlock.tsx`](../../src/components/CodeBlock.tsx) — dark-navy block, Courier font, optional gold language label, syntax highlighting via `src/utils/syntaxHighlight.ts` (one language-agnostic JS/TS tokenizer; the `language` label is cosmetic — see [syntax-highlighting](syntax-highlighting.md)). Defaults to `wrap={false}`; keep each block within the vertical space left by the surrounding page content (a dedicated code-heavy page can fit substantially more than a block placed below several sections), or pass `wrap={true}` for a block that may legitimately span pages.
+[`src/components/CodeBlock.tsx`](../../src/components/CodeBlock.tsx) — dark-navy block, Courier font, optional gold language label, syntax highlighting via `src/utils/syntaxHighlight.ts` (one language-agnostic JS/TS tokenizer; the `language` label is cosmetic — see [syntax-highlighting](syntax-highlighting.md)). Defaults to `wrap={false}`; keep each block within the vertical space left by the surrounding page content. A `wrap={true}` block can break on a wrapping page, but this book's build enforces a total page count equal to the source-page count.
 
 ```tsx
 <CodeBlock language="tsx">{`const x = 1;`}</CodeBlock>
@@ -100,7 +100,7 @@ All use `wrap={false}`. Body text is rendered as a single `<Text>` with `styles.
 |---|---|---|---|
 | `children` | `string` | yes | The literal source. Pass as a template string. |
 | `language` | `string` | no | Free-text label rendered in gold above the block |
-| `wrap` | `boolean` | no | Defaults to `false` so the block can't split across pages; pass `true` for a block that may legitimately span pages |
+| `wrap` | `boolean` | no | Defaults to `false`; `true` permits splitting when the enclosing page wraps |
 
 ## Lists and tables
 
@@ -259,7 +259,7 @@ const [partOne] = loadMarkdownDemoParts();   // 03-supported-elements uses [, pa
 <CheckIcon size={iconSize.sm} color={colors.success} />
 ```
 
-Pass sizes through the `iconSize` token (`xs`/`sm`/`callout`/`md`/`lg`/`xl`) — see [theme tokens reference](theme-tokens.md#icon-sizes). Use SVG icons rather than emoji in this project: the registered Inter files do not provide emoji glyphs, and `src/fonts.ts` does not register an emoji image source.
+Pass sizes through the `iconSize` token (`xs`/`sm`/`callout`/`md`/`lg`/`xl`) — see [theme tokens reference](theme-tokens.md#icon-sizes). Use SVG icons rather than relying on emoji: Inter includes some monochrome symbols, but `src/fonts.ts` does not register an emoji image source.
 
 ### `Icon`
 

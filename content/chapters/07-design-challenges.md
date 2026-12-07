@@ -1,6 +1,6 @@
 # Chapter 7: Design Challenges and Solutions
 
-react-pdf will frustrate you. No CSS Grid, no floats, no `box-shadow`, no `overflow: hidden` that works the way you expect. If you're coming from web CSS, half your muscle memory is useless here. But here's the thing -- those constraints are actually why AI-assisted PDF generation works so well. Fewer options means fewer ways for AI to go wrong. Every layout in this chapter uses the same four tools: `View`, `Text`, flexbox, and your design tokens.
+react-pdf will frustrate you. No CSS Grid, no `box-shadow`, no `overflow: hidden` that works the way you expect. If you're coming from web CSS, half your muscle memory is useless here. But here's the thing -- those constraints are actually why AI-assisted PDF generation works so well. Fewer options means fewer ways for AI to go wrong. Every layout in this chapter uses the same four tools: `View`, `Text`, flexbox, and your design tokens.
 
 This chapter is a reference. It tells you what works, what doesn't, what to do instead, and gives you copy-paste recipes for the patterns you'll use most often.
 
@@ -410,7 +410,7 @@ Note: The `viewBox` width (612) matches LETTER width in points. Adjust for your 
 
 ### Text Wrapping Around Images
 
-**The problem:** `float` doesn't exist. There's no way to have text flow around an image.
+**The options:** `float: "left"` or `float: "right"` wraps sibling text around an image. Use a flex row when text should remain in a separate column.
 
 **The workaround:** Use a side-by-side layout:
 
@@ -421,7 +421,7 @@ Note: The `viewBox` width (612) matches LETTER width in points. Adjust for your 
     <Text style={styles.body}>
       Text content goes here, adjacent to the image.
       It won't wrap underneath the image – it stays
-      in its column. This is the only option.
+      in its column.
     </Text>
   </View>
 </View>

@@ -21,7 +21,7 @@ const Page: React.FC = () => (
       rows={[
         ['Component structure', 'Document > Page; Page accepts react-pdf primitives directly'],
         ['Page sizes', 'size prop – named sizes or [width, height] in points; keep uniform'],
-        ['Images', 'Always set dimensions – unsized renders at 1px = 1pt and overflows'],
+        ['Images', 'Set dimensions – unsized images depend on layout constraints'],
         ['Styling', 'JavaScript objects or arrays – no CSS text or className'],
         ['Layout', 'Flexbox for normal flow – default direction is column'],
         ['Fonts', 'Register TTF/WOFF explicitly – no synthesized bold/italic'],

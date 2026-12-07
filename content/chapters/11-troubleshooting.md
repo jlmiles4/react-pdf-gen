@@ -27,7 +27,7 @@ Every piece of visible text must be wrapped in a `<Text>` component. This includ
 Font failures and fallbacks have different symptoms. Common causes:
 
 - **Wrong file path**: The font cannot be read, so the build fails
-- **Unregistered weight**: React-pdf selects the nearest registered weight in the same family
+- **Unregistered weight**: React-pdf applies directional fallback among registered weights in the requested style
 - **Mismatched fontFamily name**: The build fails because the name must match `Font.register()`
 - **Omitted fontFamily**: Text uses the built-in Helvetica default
 
@@ -40,8 +40,8 @@ Font.register({ family: 'Inter', fonts: [
 ]});
 
 // Check 2: Did you register the weight you intend to render?
-// With only 400 and 700 registered, this selects the nearest source:
-<Text style={{ fontFamily: 'Inter', fontWeight: 600 }}>Nearest weight</Text>
+// With only 400 and 700 registered, a 600 request selects 700:
+<Text style={{ fontFamily: 'Inter', fontWeight: 600 }}>Fallback weight</Text>
 ```
 
 ## 3. Content Overflows the Page

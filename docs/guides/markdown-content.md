@@ -60,7 +60,7 @@ Consecutive non-blank, non-special lines are joined with a single space — newl
 ## When to use it
 
 - Loading authored content from `.md` files at build time (current pattern: one demo chapter split across two page components).
-- Roundtripping content from a CMS or a markdown-first authoring workflow.
+- Rendering supported Markdown supplied by a CMS or a Markdown-first authoring workflow. This is a one-way rendering step, not a round trip back to the source.
 
 For chapters where the layout matters (cross-page splits, custom callouts, side-by-side comparisons), write TSX directly — the parser doesn't expose enough of the component library to compose those. See [add-a-page](add-a-page.md).
 
@@ -68,5 +68,5 @@ For chapters where the layout matters (cross-page splits, custom callouts, side-
 
 - **Build-time read.** Both markdown-automation pages use `fs.readFileSync` synchronously inside their React component bodies. That works because `tsx` runs the files in Node — but it ties the build to the markdown file's presence on disk. Move the read into a build-time prep step if you want to ship the rendered chapter without the source file.
 - **No links, no images.** Link and image syntax pass through as raw characters. Use TSX if you need those.
-- **No ordered lists, no `####`.** `1. item` lines have no branch, so they'd merge into one paragraph — the parser emits a build-time `console.warn` when it sees them (use `-` bullets instead). `#### heading` degrades to a body paragraph with the `####` markers stripped, and the parser emits a `console.warn` naming the line; only `#`/`##`/`###` are headings.
+- **No ordered lists, no `####`.** `1. item` lines have no branch, so they merge into a body paragraph. The parser warns when an ordered item begins a body-text group, but can miss one following other prose (use `-` bullets instead). `#### heading` degrades to a body paragraph with the `####` markers stripped, and the parser emits a `console.warn` naming the line; only `#`/`##`/`###` are headings.
 - **Code-block language label is cosmetic.** `lang` is a string passed to `<CodeBlock>`, which renders it as the gold label only. It does *not* select a highlighter: `src/utils/syntaxHighlight.ts` is one language-agnostic JS/TS tokenizer applied to every block regardless of the label. See [syntax-highlighting reference](../reference/syntax-highlighting.md) for what it recognizes.

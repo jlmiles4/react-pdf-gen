@@ -12,7 +12,7 @@ Set up a new React-PDF project with the following structure and configuration.
 ```json
 {
   "dependencies": {
-    "@react-pdf/renderer": "^4.5.1",
+    "@react-pdf/renderer": "^4.9.2",
     "react": "^19.2.8"
   },
   "devDependencies": {
@@ -129,6 +129,7 @@ PNG_DIR="output/pages"
 DPI=150
 mkdir -p "$PNG_DIR"
 echo "Exporting pages at $DPI DPI..."
+rm -f "$PNG_DIR"/page-*.png  # Remove pages left by a longer previous document
 pdftoppm -png -r "$DPI" "$PDF_FILE" "$PNG_DIR/page"
 echo "Export complete."
 ls -lh "$PNG_DIR"/page-*.png
