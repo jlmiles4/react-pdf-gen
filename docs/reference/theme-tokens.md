@@ -230,7 +230,7 @@ Catch-all for layout constants that don't fit any other token bucket.
 | `keyword` | `#F5B733` | Reserved words |
 | `string` | `#7EC89F` | String literals |
 | `comment` | `#7A7A91` | Comments |
-| `tag` | `#6E8DC4` | JSX/HTML tags |
+| `tag` | `#6E8DC4` | Uppercase JSX tags |
 | `number` | `#F8CB66` | Number literals |
 | `punctuation` | `#9BB3DB` | Brackets, operators |
 | `default` | `#D0D0DB` | Base code text |

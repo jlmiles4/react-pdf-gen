@@ -16,6 +16,9 @@ Every page in this documentation tree with its summary and section links. Each l
   - [Font registration (`src/fonts.ts`)](architecture/design-system.md#font-registration-srcfontsts)
   - [Conventions](architecture/design-system.md#conventions)
   - [Design principles](architecture/design-system.md#design-principles)
+- [GitHub workflows](architecture/github-workflows.md) — The checked-in GitHub Actions workflows validate changes and publish the tracked PDF when a release tag passes verification.
+  - [Continuous integration](architecture/github-workflows.md#continuous-integration)
+  - [PDF releases](architecture/github-workflows.md#pdf-releases)
 - [Architecture overview](architecture/overview.md) — The project renders one PDF (`output/react-pdf-ai-builders-guide.pdf`) from a tree of React components.
   - [Data flow](architecture/overview.md#data-flow)
   - [What lives where](architecture/overview.md#what-lives-where)

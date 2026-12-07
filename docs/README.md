@@ -10,6 +10,7 @@ Search the generated [catalog](CATALOG.md) for page topics and headings.
 - [Overview](architecture/overview.md) — how pages, components, and the registry fit together
 - [Page anatomy](architecture/page-anatomy.md) — entry pages, continuation pages, chrome pages, the one-source-file-per-PDF-page convention
 - [Design system](architecture/design-system.md) — token shapes, shared styles, font registration, conventions
+- [GitHub workflows](architecture/github-workflows.md) — CI checks and tag-triggered PDF releases
 
 ## Build
 

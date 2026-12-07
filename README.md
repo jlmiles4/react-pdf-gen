@@ -6,7 +6,7 @@ A `@react-pdf/renderer` project that builds a 78-page ebook ("React-PDF + AI: Th
 
 ## Quick start
 
-Prerequisites: Node 22+, pnpm 10.29.1, and poppler-utils (`pdftotext` for the TOC pass, `pdfinfo` for page validation, and `pdftoppm` for PNG export). Node 22–24 users can enable the bundled pnpm shim with `corepack enable`; Node 25+ users must install pnpm separately because Node no longer bundles Corepack.
+Prerequisites: Node 22+, pnpm 10.29.1, and poppler-utils (`pdftotext` for the TOC pass, `pdfinfo` for page validation, and `pdftoppm` for PNG export). Node 22–24 users can enable the bundled pnpm shim with `corepack enable`; Node 25+ users can install pnpm or Corepack separately because Node no longer bundles Corepack.
 
 ```bash
 pnpm install
@@ -31,6 +31,7 @@ The complete documentation index is [docs/README.md](docs/README.md).
   - [Overview](docs/architecture/overview.md) — how pages, components, and the registry fit together
   - [Page anatomy](docs/architecture/page-anatomy.md) — what a page file looks like, multi-file chapters, chrome pages
   - [Design system](docs/architecture/design-system.md) — token shapes, shared styles, font registration, conventions
+  - [GitHub workflows](docs/architecture/github-workflows.md) — CI checks and tag-triggered PDF releases
 - Build
   - [Pipeline](docs/architecture/build/pipeline.md) — sync → two-pass render, clickable TOC wiring, and PNG export
   - [Registry sync](docs/architecture/build/registry-sync.md) — `scripts/sync-project.ts`, how `manifest.ts` + the pages tree become `registry.ts`
@@ -57,7 +58,7 @@ src/
   fonts.ts               registers Inter (7 weight/style variants) and disables hyphenation
   styles/
     theme.ts             design tokens (colors, typography, spacing, page, borders, syntax)
-    shared.ts            StyleSheet shared by every page
+    shared.ts            shared styles for content pages and components
   components/            ContentPage, ChapterTitle, SectionHeading, TipBox, CodeBlock,
                          Table, RecipeCard, MarkdownRenderer, AccentBar, CoverDecor, icons, ...
   pages/                 one folder per chapter, one file per PDF page (NN-chapter/NN-page.tsx).

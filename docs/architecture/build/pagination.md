@@ -29,7 +29,7 @@ When you build a new layout primitive that includes a colored background or a le
 
 ## `minPresenceAhead`
 
-`minPresenceAhead={N}` on a `<View>` says: "if there are fewer than N points of vertical space remaining, push me to the next page." That behavior requires a wrapping ancestor `<Page>`. `SectionHeading` carries `minPresenceAhead={40}` for wrapping contexts, but the project's default `ContentPage wrap={false}` cannot create a next page; there, heading placement is controlled by fitting the authored page or splitting it into another source file.
+`minPresenceAhead={N}` on a `<View>` hints that up to N points of following content should remain with it. On a wrapping page, react-pdf considers the element's end, following non-fixed siblings, and whether moving it would improve its presence. `SectionHeading` carries `minPresenceAhead={40}` for wrapping contexts, but the project's default `ContentPage wrap={false}` cannot create a next page; there, heading placement is controlled by fitting the authored page or splitting it into another source file.
 
 Raise the value (~60) for headings that are followed by tall mandatory content (a banner, a code block). Lower values rarely help.
 
