@@ -79,4 +79,4 @@ The philosophy the token and component rules above serve:
 - **Components, not inline styles.** Every visual pattern is a component (see [components reference](../reference/components.md)); page files import and compose them rather than re-deriving styles locally.
 - **Tokens, not magic numbers.** Reusable design decisions come from `theme.ts` — see [Conventions](#conventions) above and [theme-tokens](../reference/theme-tokens.md).
 - **SVG icons, never emoji.** Vector-sharp, color-matched, and consistent across renderers.
-- **No orphans.** A callout, table, or heading stranded alone at the bottom of a page is a layout bug — add content above or restructure to fill the page. See [pagination](../build/pagination.md).
+- **No orphans.** A callout, table, or heading stranded alone at the bottom of a page is a layout bug — add content above or restructure to fill the page. See [pagination](build/pagination.md).

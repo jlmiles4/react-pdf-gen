@@ -4,31 +4,32 @@ End-to-end: TSX components → PDF file → PNG pages.
 
 ## Stage 1: PDF render (`pnpm build`)
 
-`pnpm build` runs `pnpm sync && tsx src/build.tsx`. Sync regenerates `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree; the build script does a two-pass render so the TOC can show real page numbers.
+`pnpm build` runs `tsx src/build.tsx`. The build calls sync before loading the document, regenerating `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree, then renders twice so the TOC can show real page numbers.
 
 ```ts
-import EbookDocument from './Document';    // Document.tsx side-effect-imports ./fonts (Font.register)
-
+sync();                                    // before importing Document and registry
+const { EbookDocument } = await loadDocument(); // Document imports ./fonts
 await renderPdf();                         // pass 1
 const { positions, ambiguous } =
   extractTocPositions();                   // shells out to `pdftotext -layout`
-// validate: no ambiguous, stray, or missing chapter markers
+// fail on ambiguous or missing markers; warn on stray markers
 fs.writeFileSync(POSITIONS_FILE, ...);     // output/toc-positions.json (only after validation)
 await renderPdf();                         // pass 2 — TOC reads positions
 // re-extract from pass 2 and fail if any chapter position shifted
+// validate page count and dimensions, then rename the temporary PDF to the output path
 ```
 
 Fonts register as a side effect of importing `Document.tsx` (which imports `./fonts`), so any entry point that renders the book gets the Inter family automatically. The script:
 
 1. Creates `output/` if it doesn't exist.
 2. Pass 1: renders via `ReactPDF.render(...)`. The TOC reserves its page-number column but renders empty strings on first build (or stale positions from a prior run).
-3. Spawns `pdftotext -layout output/react-pdf-ai-builders-guide.pdf -`, splits on form-feed (`\f`) for one block per page, and matches `^CHAPTER\s+(\d{1,2})$` line-by-line, recording the page each chapter's divider lands on. Three guards run before anything is written: a chapter marker found on more than one page (stray standalone "CHAPTER NN" body text) fails the build; an extracted number with no manifest chapter warns; a manifest chapter with no marker fails the build. Only then is `output/toc-positions.json` written.
+3. Spawns `pdftotext -layout output/.build.tmp.pdf -`, splits on form-feed (`\f`) for one block per page, and matches `^CHAPTER\s+(\d{1,2})$` line-by-line, recording the page each chapter's divider lands on. Three guards run before anything is written: a chapter marker found on more than one page (stray standalone "CHAPTER NN" body text) fails the build; an extracted number with no manifest chapter warns; a manifest chapter with no marker fails the build. Only then is `output/toc-positions.json` written.
 4. Pass 2: re-renders. `src/pages/02-toc/01-toc.tsx` reads `toc-positions.json` via `src/tocPositions.ts` and fills the page-number column.
 5. Re-extracts positions from the pass-2 PDF and fails if any chapter shifted between passes — the invariant that TOC layout doesn't depend on the page-number text is verified, not assumed.
-6. Runs `pdfinfo` and rejects the build if the rendered page count differs from the registry length (each page file must render exactly one PDF page), or if any page's dimensions differ from 612 × 792pt LETTER. This catches non-wrapping content that silently grows a page box.
-7. Logs file size and total elapsed ms (~10s for both passes on a current laptop). Exits 1 on failure.
+6. Runs `pdfinfo` and rejects the build if the rendered page count differs from the registry length (the project's convention is one PDF page per source file), or if any page's dimensions differ from 612 × 792pt LETTER. This catches non-wrapping content that silently grows a page box. The count check alone does not prove that every individual file rendered exactly one page.
+7. Renames the validated temporary PDF to the tracked output path and logs file size and elapsed time. Exits 1 on failure, leaving the previous PDF in place.
 
-The TOC layout is identical between passes (column reserved either way), so positions extracted from pass 1 are still correct for pass 2 — no convergence iteration needed, and step 5 proves it on every build.
+The TOC reserves its page-number column on both passes. The second extraction checks that chapter positions stayed the same; it does not compare every visual detail of the TOC.
 
 ### Clickable TOC wiring
 
@@ -83,7 +84,7 @@ pdfinfo -dests output/react-pdf-ai-builders-guide.pdf
 
 The destination listing should contain one `chapter-NN` entry per manifest chapter, pointing at the same page displayed in the TOC. For a lower-level optional check, `pdftohtml -xml -hidden -f 2 -l 2 output/react-pdf-ai-builders-guide.pdf /tmp/toc-check` reports the page targeted by each link annotation. Use `pnpm pipeline` and inspect `output/pages/page-02.png` after style changes; link wrappers must not change the one-page TOC layout.
 
-`ReactPDF.render` is the Node-side API from `@react-pdf/renderer`. It walks the React tree synchronously, lays out pages with the embedded layout engine (Yoga flexbox), and streams the PDF to the given path. There is no separate "server" — `tsx` runs the file directly.
+`ReactPDF.render` is the Node-side API from `@react-pdf/renderer`. It lays out pages with Yoga flexbox and writes the PDF to the given path. There is no separate "server" — `tsx` runs the file directly.
 
 Chapter title pages render their own page number bottom-left via `<Text render={({pageNumber})=>...} fixed />` inside `ChapterTitle.tsx`. The Cover intentionally has none; the Conclusion renders its own page number bottom-right.
 
@@ -115,12 +116,12 @@ Use this whenever you want to verify visual output. PDF first; if the build fail
 ## Performance notes
 
 - The full 78-page build renders twice, so layout dominates elapsed time; the script logs the measured duration because hardware and cache state vary.
-- The current PDF is about 320 KB. `pdffonts` shows subset-embedded Inter variants actually used by visible text; Courier is a standard PDF base font. Raster images would add substantially more.
-- PNG size at 200 DPI varies with page complexity (roughly 48–330 KB in the current export). 150 DPI is enough for layout review; 200 DPI is what the book itself recommends for AI vision analysis.
+- `pdffonts` shows subset-embedded Inter variants actually used by visible text; Courier is a standard PDF base font.
+- PNG size at 200 DPI varies with page complexity. 150 DPI is useful for layout review; 200 DPI is what the book itself recommends for AI vision analysis.
 
 ## Generated artifacts
 
-`output/` is gitignored except the book PDF itself, which is tracked as the shipped deliverable. Everything in it can be regenerated by `pnpm pipeline`. A rebuild always changes the tracked PDF's timestamped metadata; compare extracted text with the committed PDF and restore metadata-only binary churn instead of committing it:
+`output/` is gitignored except the book PDF itself, which is tracked as the shipped deliverable. Everything in it can be regenerated by `pnpm pipeline`. A rebuild changes the tracked PDF's timestamped metadata. The project policy is to compare extracted text with the committed PDF and restore it if the text is identical. Identical extracted text does not prove that layout or links are unchanged, so review those separately when relevant:
 
 | File | Generator | Notes |
 |---|---|---|

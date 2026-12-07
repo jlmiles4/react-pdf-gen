@@ -81,11 +81,11 @@ pnpm pipeline
 
 This does, in order:
 
-1. `pnpm sync` regenerates `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree.
-2. `tsx src/build.tsx` pass 1 renders the PDF.
+1. `tsx src/build.tsx` calls `sync()` to regenerate `src/registry.ts` from `src/manifest.ts` + the `src/pages/` tree.
+2. Pass 1 renders a temporary PDF.
 3. `pdftotext -layout` finds where each `CHAPTER NN` title page landed; positions are written to `output/toc-positions.json`.
 4. Pass 2 re-renders so the TOC reflects the new page positions.
-5. `pdfinfo` verifies that every physical page is uniform LETTER size.
+5. The build rechecks chapter positions and uses `pdfinfo` to verify the page count and uniform LETTER sizes, then promotes the temporary PDF to the output path.
 6. `pnpm export` rasterizes to `output/pages/page-NN.png` at 200 DPI.
 
 You don't edit `Document.tsx` or `registry.ts` — both follow from the manifest plus the page files.
@@ -96,7 +96,7 @@ For a new chapter, also confirm its stable internal destination appears on the d
 pdfinfo -dests output/react-pdf-ai-builders-guide.pdf
 ```
 
-Then open the PDF and click the chapter's complete TOC row. The row should jump to the divider page, and that page should match the number printed in the TOC. See [Rendering pipeline: Clickable TOC wiring](../build/pipeline.md#clickable-toc-wiring) for the `Link`/`id` code pattern.
+Then open the PDF and click the chapter's complete TOC row. The row should jump to the divider page, and that page should match the number printed in the TOC. See [Rendering pipeline: Clickable TOC wiring](../architecture/build/pipeline.md#clickable-toc-wiring) for the `Link`/`id` code pattern.
 
 ## Visually verify
 
@@ -111,7 +111,7 @@ Open the relevant PNG(s) in `output/pages/`. Check for:
 - Chapter title page shows the correct page number bottom-left
 - Content fits within one physical page when `wrap={false}` is set — overflow can enlarge the page box, and the build's `pdfinfo` guard rejects non-LETTER output; shorten the content or split it into a continuation file
 
-If a fixed page is balanced awkwardly, see [pagination](../build/pagination.md) — keep indivisible blocks at `wrap={false}`, then restructure content density or split the source page. `minPresenceAhead` can move headings only when the ancestor `<Page>` is allowed to wrap.
+If a fixed page is balanced awkwardly, see [pagination](../architecture/build/pagination.md) — keep indivisible blocks at `wrap={false}`, then restructure content density or split the source page. `minPresenceAhead` can move headings only when the ancestor `<Page>` is allowed to wrap.
 
 ## Conventions to keep
 

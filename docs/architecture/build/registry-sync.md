@@ -9,8 +9,8 @@ it by hand. `scripts/sync-project.ts` regenerates it from two inputs:
 2. **The `src/pages/` tree** — every `.tsx` file under `src/pages/`, found by a
    recursive directory walk.
 
-Run it with `pnpm sync` (also run automatically as the first half of
-`pnpm build`). It prints the page count it wrote.
+Run it with `pnpm sync` (also called by the build before loading the document).
+It prints the page count whether it writes a changed registry or finds it current.
 
 ## How the order is built
 
@@ -67,4 +67,4 @@ see [pipeline](pipeline.md)).
   `entryPage: 'NN-new-chapter/00-title'`, then create `00-title.tsx` and
   `01-<chapter>.tsx` in that folder.
 
-See [add-a-page](../guides/add-a-page.md) for full skeletons.
+See [add-a-page](../../guides/add-a-page.md) for full skeletons.

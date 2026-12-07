@@ -6,7 +6,7 @@
 
 `ContentPage` wraps children in `<Page size="LETTER" style={styles.page} wrap={wrap}>`, with `wrap` controllable via prop and defaulting to `false`. Setting `wrap={true}` allows content to flow across multiple physical pages within one `<Page>` element.
 
-The project's per-source-file convention is **one `.tsx` file = one PDF page**, so pages use the non-wrapping default — a single source file that overflows is treated as a layout bug to fix, not as content to flow. Opt into `wrap={true}` only when one source component deliberately spans multiple physical pages.
+The project's per-source-file convention is **one `.tsx` file = one PDF page**, so pages use the non-wrapping default — a single source file that overflows is treated as a layout bug to fix, not as content to flow. Although `ContentPage` accepts `wrap={true}`, the build rejects a physical page count different from the registry length; split additional pages into separate source files.
 
 Non-wrapping overflow can grow the PDF page box beyond LETTER rather than creating a second page. After the second render, `src/build.tsx` runs `pdfinfo` over every page and fails if any width or height differs from 612 × 792 points. Shorten or split an offending source page; do not rely on clipping.
 
@@ -22,7 +22,7 @@ When `wrap={false}` is set on a child `<View>`, react-pdf treats that view as a 
 | `TipBox` / `WarningBox` / `InfoBox` | Empty colored boxes look broken when split |
 | `CodeBlock` | Splitting a code listing across pages destroys readability — size each block for the vertical space remaining around it |
 | `BulletList` items | Each item is `wrap={false}` so the gold dot never separates from its text |
-| `Table` | Header row plus body must stay together; tables split mid-row look like rendering bugs |
+| `Table` | The container stays together by default; `wrap={true}` allows breaks between rows on a wrapping page, while each row remains intact |
 | `SectionBanner` | Hero card splits look broken |
 
 When you build a new layout primitive that includes a colored background or a leading icon/marker, default to `wrap={false}`.
@@ -35,14 +35,14 @@ Raise the value (~60) for headings that are followed by tall mandatory content (
 
 ## Fixed headers and footers
 
-`Header` and `Footer` are rendered inside `ContentPage` and use `fixed` so they repeat on every page that the wrapping `<Page>` flows onto. The footer's page number renders via the react-pdf `render={({ pageNumber, totalPages }) => ...}` API. Fixed elements don't count toward `wrap` decisions for sibling content.
+`Header` and `Footer` are rendered inside `ContentPage` and use `fixed` so they repeat on every page that the wrapping `<Page>` flows onto. The footer's page number renders via the react-pdf `render={({ pageNumber, totalPages }) => ...}` API. Their styles use absolute positioning in the page margins.
 
 ## Avoiding the common failure modes
 
 - **Orphaned heading** — gold bar appears at the bottom of a page with no body underneath. On a wrapping page, confirm `minPresenceAhead` is set. On the default fixed page, shorten/restructure the page or split later content into another source file.
 - **Split callout** — empty cream/red box at the top or bottom of a page. Fix: confirm `wrap={false}` on the callout. If it's still too tall, split the content into two callouts.
 - **Orphan bullet** — single bullet pushed alone to the next page. `BulletList` items are `wrap={false}` individually, so the symptom is usually the *whole list* needing to move, which the engine won't do. Fix: shorten content above so the entire list fits, or break the list into two with intervening prose.
-- **Table split mid-row** — only happens if you bypass `Table` and roll your own. The `Table` component sets `wrap={false}` on the container and on each row.
+- **Table split mid-row** — the `Table` component sets `wrap={false}` on each row and defaults the container to `wrap={false}`. Check custom tables for the same row protection.
 
 ## Visual review loop
 
