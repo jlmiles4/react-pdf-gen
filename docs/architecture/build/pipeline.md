@@ -25,7 +25,7 @@ Fonts register as a side effect of importing `Document.tsx` (which imports `./fo
 2. Pass 1: renders via `ReactPDF.render(...)`. The TOC reserves its page-number column but renders empty strings on first build (or stale positions from a prior run).
 3. Spawns `pdftotext -layout output/.build.tmp.pdf -`, splits on form-feed (`\f`) for one block per page, and matches `^CHAPTER\s+(\d{1,2})$` line-by-line, recording the page each chapter's divider lands on. Three guards run before anything is written: a chapter marker found on more than one page (stray standalone "CHAPTER NN" body text) fails the build; an extracted number with no manifest chapter warns; a manifest chapter with no marker fails the build. Only then is `output/toc-positions.json` written.
 4. Pass 2: re-renders. `src/pages/02-toc/01-toc.tsx` reads `toc-positions.json` via `src/tocPositions.ts` and fills the page-number column.
-5. Re-extracts positions from the pass-2 PDF and fails if any chapter shifted between passes — the invariant that TOC layout doesn't depend on the page-number text is verified, not assumed.
+5. Re-extracts positions from the pass-2 PDF and fails if any chapter shifted between passes.
 6. Runs `pdfinfo` and rejects the build if the rendered page count differs from the registry length (the project's convention is one PDF page per source file), or if any page's dimensions differ from 612 × 792pt LETTER. This catches non-wrapping content that silently grows a page box. The count check alone does not prove that every individual file rendered exactly one page.
 7. Renames the validated temporary PDF to the tracked output path and logs file size and elapsed time. Exits 1 on failure, leaving the previous PDF in place.
 
@@ -33,7 +33,7 @@ The TOC reserves its page-number column on both passes. The second extraction ch
 
 ### Clickable TOC wiring
 
-The implementation uses React-pdf's [destination navigation](https://react-pdf.org/advanced#document-navigation): a target node gets an `id`, and a `Link` points to that ID with a leading `#`. The TOC combines two independent navigation concerns. Keep them separate: physical page numbers can change whenever content moves, while destination IDs must stay stable so links do not break.
+The implementation uses React-pdf's [destination navigation](https://react-pdf.org/docs/v4/advanced/document-navigation): a target node gets an `id`, and a `Link` points to that ID with a leading `#`. The TOC combines two independent navigation concerns. Keep them separate: physical page numbers can change whenever content moves, while destination IDs must stay stable so links do not break.
 
 | Concern | Source | Consumer |
 |---|---|---|
@@ -111,11 +111,11 @@ Use this whenever you want to verify visual output. PDF first; if the build fail
 
 ## Dev watch (`pnpm dev`)
 
-`tsx watch` runs `scripts/dev.ts` for relevant source, manifest, page-tree, sync-script, and authored-Markdown changes. Every restart re-syncs the registry and runs the two-pass build in the watched process, so added or renamed pages are picked up without a manual sync. There is no PDF live-reload — open the regenerated `output/react-pdf-ai-builders-guide.pdf` in a viewer that reloads on file change (most macOS Preview-style viewers do not; Zathura and Skim do).
+`tsx watch` runs `scripts/dev.ts` for relevant source, manifest, page-tree, sync-script, and authored-Markdown changes. Every restart re-syncs the registry and runs the two-pass build in the watched process, so added or renamed pages are picked up without a manual sync. There is no PDF live-reload — reopen the regenerated `output/react-pdf-ai-builders-guide.pdf` or use a viewer that reloads when the file changes.
 
 ## Performance notes
 
-- The full 78-page build renders twice, so layout dominates elapsed time; the script logs the measured duration because hardware and cache state vary.
+- The full 78-page build renders twice; the script logs the measured duration because hardware and cache state vary.
 - `pdffonts` shows subset-embedded Inter variants actually used by visible text; Courier is a standard PDF base font.
 - PNG size at 200 DPI varies with page complexity. 150 DPI is useful for layout review; 200 DPI is what the book itself recommends for AI vision analysis.
 
