@@ -7,9 +7,9 @@ const Page: React.FC = () => (
   <ContentPage sectionTitle="Fundamentals" wrap={false}>
     <SectionHeading>Images</SectionHeading>
     <Text style={styles.body}>
-      Image renders PNG, JPG, and base64 data URIs – but not SVG files (use the Svg component for those). The one real gotcha: without explicit dimensions an image renders at its native pixel size, where 1 pixel = 1 point. A 1000x500 image becomes 1000x500pt – about 14 x 7 inches – and overflows the page.
+      Image renders PNG, JPG, and base64 data URIs – but not SVG files (use the Svg component for those). Without explicit dimensions, the layout engine sizes an image using its aspect ratio and available space, which can produce an unexpected result.
     </Text>
-    <CodeBlock language="tsx">{`// Always size it – width/height, or a width plus objectFit
+    <CodeBlock language="tsx">{`// Set both dimensions and choose how the image fits
 <Image src="/assets/photo.jpg"
   style={{ width: '100%', height: 200, objectFit: 'cover' }} />
 
@@ -18,9 +18,9 @@ const Page: React.FC = () => (
   uri: 'https://api.example.com/image/123',
   method: 'GET',
   headers: { Authorization: 'Bearer <token>' },
-}} />`}</CodeBlock>
+}} style={{ width: 200, height: 100, objectFit: 'cover' }} />`}</CodeBlock>
     <WarningBox label="Size every image">
-      An unsized image is the most common first-render overflow. Set width and height (or a width plus objectFit) on every Image, and prefer PNG for anything that needs transparency.
+      Set width and height on each Image to control its space, and prefer PNG for anything that needs transparency.
     </WarningBox>
   </ContentPage>
 );
