@@ -21,7 +21,7 @@ pnpm build
             └─ imports './fonts'            (Font.register — side effect, must run before render)
             └─ imports './registry' (allPages)
                  └─ imports each src/pages/NN-chapter/NN-page.tsx
-                      └─ each page imports from src/components/ and src/styles/
+                      └─ pages compose shared components and styles as needed
 
        ReactPDF.render(<EbookDocument/>, 'output/.build.tmp.pdf')   pass 1
        pdftotext -layout output/.build.tmp.pdf  →  output/toc-positions.json
@@ -63,7 +63,7 @@ Three folders look similar (mostly markdown, mostly unread by `build.tsx`) but e
 
 | Folder | Audience | Contents | Read by the build? |
 |---|---|---|---|
-| `content/chapters/` | The author drafting prose | One markdown file per chapter, in narrative form | Mostly no — only `12-markdown-demo.md` is loaded. Its marker-delimited halves are rendered by `14-markdown-automation/01-markdown-automation.tsx` and `03-supported-elements.tsx` via `MarkdownRenderer`. The other drafts are reference material the author worked from before re-typing into TSX. |
+| `content/chapters/` | The author drafting prose | One markdown file per chapter, in narrative form | Mostly no — only `12-markdown-demo.md` is loaded. Its marker-delimited halves are rendered by `14-markdown-automation/01-markdown-automation.tsx` and `03-supported-elements.tsx` via `MarkdownRenderer`. The other drafts are reference material. |
 | `reference/` | An AI agent helping the author | Long-form research notes (react-pdf API, AI patterns, design) | No |
 | `templates/` | A reader of the published ebook | Generalized prompts (`YourFont`, `[YOUR-PROJECT]`) plus a project-instructions template and a starter `README.md` | No |
 

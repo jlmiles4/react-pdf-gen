@@ -32,9 +32,10 @@ pin it at a fixed book position.
 
 ## Component identifiers
 
-Each relative path is converted to a unique import identifier by
-`toIdentifier()`: path segments are split on `/`, each segment is split on `-`
-and PascalCased, then the segments are joined with `_` and prefixed with `Page_`.
+Each relative path is converted to an import identifier by `toIdentifier()`:
+path segments are split on `/`, each segment is split on `-` and PascalCased,
+then the segments are joined with `_`, non-alphanumeric characters other than
+underscores are removed, and `Page_` is prefixed. Sync rejects collisions.
 For example `03-introduction/01-introduction` →
 `Page_03Introduction_01Introduction`.
 
