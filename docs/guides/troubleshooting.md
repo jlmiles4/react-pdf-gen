@@ -4,6 +4,12 @@ Common build errors and rendering surprises when editing the source, with the sm
 
 ## Build errors
 
+### Build lock exists
+
+`pnpm build` fails if `output/.build.lock` already exists, protecting the shared temporary PDF and TOC positions from concurrent builds. Wait for the other build to finish before retrying. An unclean termination can leave a lock behind: inspect `output/.build.lock/owner.json` for the host and process ID, and verify that no build is running on that host before removing the lock directory. If the owner cannot be verified, leave the lock in place. Once no build is active, run `rm -r output/.build.lock` and retry.
+
+After SIGINT or SIGTERM, cancellation waits for any in-flight render or synchronous Poppler command to finish before releasing the lock. A signal arriving as the validated PDF is being promoted can race the atomic rename.
+
 ### Console warning: `Invalid '...' string child outside <Text> component`
 
 A raw string ended up directly under a `<Page>` or `<View>`. The renderer logs the warning above and omits the string from the output, so the symptom is text disappearing from the rendered page. Put ordinary copy in `<Text>`; text-capable primitives such as `<Link>` are exceptions. Wrap it:

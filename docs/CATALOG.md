@@ -65,6 +65,7 @@ Every page in this documentation tree with its summary and section links. Each l
   - [Limitations to know](guides/markdown-content.md#limitations-to-know)
 - [Troubleshooting](guides/troubleshooting.md) — Common build errors and rendering surprises when editing the source, with the smallest fix that resolves each.
   - [Build errors](guides/troubleshooting.md#build-errors)
+    - [Build lock exists](guides/troubleshooting.md#build-lock-exists)
     - [Console warning: `Invalid '...' string child outside <Text> component`](guides/troubleshooting.md#console-warning-invalid--string-child-outside--component)
     - [Build hangs or runs out of memory on large pages](guides/troubleshooting.md#build-hangs-or-runs-out-of-memory-on-large-pages)
     - [Font registration, loading, and weight fallback](guides/troubleshooting.md#font-registration-loading-and-weight-fallback)
