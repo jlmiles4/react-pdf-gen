@@ -129,6 +129,7 @@ PNG_DIR="output/pages"
 DPI=150
 mkdir -p "$PNG_DIR"
 echo "Exporting pages at $DPI DPI..."
+rm -f "$PNG_DIR"/page-*.png  # Remove pages left by a longer previous document
 pdftoppm -png -r "$DPI" "$PDF_FILE" "$PNG_DIR/page"
 echo "Export complete."
 ls -lh "$PNG_DIR"/page-*.png
