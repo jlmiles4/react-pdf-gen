@@ -3,13 +3,13 @@ import { Text } from '@react-pdf/renderer';
 import { styles } from '../../styles/shared';
 import { iconSize } from '../../styles/theme';
 import { ContentPage, CodeBlock, RecipeCard } from '../../components';
-import { XIcon } from '../../components/Icons';
+import { CheckIcon, XIcon } from '../../components/Icons';
 
 const Page: React.FC = () => (
   <ContentPage sectionTitle="Design Challenges" wrap={false}>
-    <RecipeCard title="Text Wrapping Around Images" icon={<XIcon size={iconSize.sm} />}>
+    <RecipeCard title="Text Wrapping Around Images" icon={<CheckIcon size={iconSize.sm} />}>
       <Text style={styles.bodySmall}>
-        Float is unsupported. Use a row with named one-off geometry:
+        Floats wrap text; reserve height if it overlaps. For fixed columns, use a row:
       </Text>
       <CodeBlock language="tsx">{`const mediaSize = { width: 120, height: 90 };
 <View style={{ flexDirection: 'row', gap: spacing.lg }}>

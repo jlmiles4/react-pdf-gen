@@ -140,7 +140,6 @@ This is where most people hit their first wall. react-pdf supports a subset of C
 Do not attempt these. They will either silently fail or throw errors:
 
 - **CSS Grid** – No `display: grid`. Use flexbox for everything.
-- **Float** – No `float: left` or `float: right`.
 - **Box shadow** – No `boxShadow`. Fake it with nested views and borders.
 - **Text shadow** – No `textShadow`.
 - **Animations / transitions** – It's a static document. None of this applies.
@@ -721,7 +720,7 @@ Notice there's no `<table>` for the metadata rows. It's a flexbox row with a fix
 The building blocks of react-pdf are small and predictable:
 
 - 6 core components: `Document`, `Page`, `View`, `Text`, `Image`, `Svg`
-- Flexbox for normal flow (no Grid or float; relative/absolute positioning is supported)
+- Flexbox for normal flow (no Grid; floats and relative/absolute positioning are supported)
 - JavaScript style objects (no CSS files, no className)
 - Points as the default unit (72pt = 1 inch)
 - TTF/WOFF fonts registered via `Font.register()`
