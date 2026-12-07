@@ -23,14 +23,14 @@ const styles = StyleSheet.create({
     <View wrap={false}>
       <Text style={styles.h3}>Supported Layout: Flexbox First</Text>
       <Text style={styles.body}>
-        Column is the default. Normal flow uses flexbox – no Grid, floats, or inline/block display. Relative and absolute positioning, plus inline style objects, are valid.
+        Column is the default. Normal flow uses flexbox; Grid and inline/block display are unsupported. Floats and relative or absolute positioning are available.
       </Text>
 
       <Table
         headers={['Supported', 'Not Supported']}
         rows={[
           ['flexDirection, alignItems, justifyContent', 'CSS Grid (grid-template-*)'],
-          ['width, height, minWidth, maxWidth', 'float, clear'],
+          ['width, height, float, clear', 'position: fixed'],
           ['margin, padding (all sides)', 'display: inline / block / table'],
           ['position: relative / absolute', 'box-shadow, text-shadow'],
           ['border (width, color, style, radius)', 'CSS animations / transitions'],

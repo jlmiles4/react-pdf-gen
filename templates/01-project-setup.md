@@ -12,7 +12,7 @@ Set up a new React-PDF project with the following structure and configuration.
 ```json
 {
   "dependencies": {
-    "@react-pdf/renderer": "^4.5.1",
+    "@react-pdf/renderer": "^4.9.2",
     "react": "^19.2.8"
   },
   "devDependencies": {

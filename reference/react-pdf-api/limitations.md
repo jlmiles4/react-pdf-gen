@@ -156,14 +156,14 @@ const styles = StyleSheet.create({
 });
 ```
 
-### No Float Layout
+### Floats and Side-by-Side Layout
 
-`float: left` and `float: right` do not exist.
+`float: 'left'` and `float: 'right'` wrap sibling text around a floated View or Image in the current renderer. Test the result: the wrapping paragraph can render taller than its measured height, so a wrapping container may need `minHeight` to prevent overlap.
 
-**Workaround:** Use `flexDirection: 'row'` with `justifyContent: 'space-between'` or manual flex sizing.
+For fixed side-by-side columns instead, use `flexDirection: 'row'` with `justifyContent: 'space-between'` or manual flex sizing.
 
 ```tsx
-// Image floated to the right of text
+// Image in a separate column to the right of text
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
@@ -552,7 +552,6 @@ Font.registerHyphenationCallback((word) => {
 |-----------|------------|
 | No CSS Grid | Flexbox with `flexDirection: 'row'`, `flexWrap: 'wrap'` |
 | No HTML tables | Build with `<View>` rows and flex cells |
-| No float | Flexbox row with sized children |
 | No display: inline/block | Nested `<Text>` for inline; everything else is flex |
 | No box-shadow | Borders, offset rectangles, or SVG |
 | No text-shadow | Layered offset text (fragile, not recommended) |
