@@ -60,7 +60,7 @@ Consecutive non-blank, non-special lines are joined with a single space — newl
 ## When to use it
 
 - Loading authored content from `.md` files at build time (current pattern: one demo chapter split across two page components).
-- Roundtripping content from a CMS or a markdown-first authoring workflow.
+- Rendering supported Markdown supplied by a CMS or a Markdown-first authoring workflow. This is a one-way rendering step, not a round trip back to the source.
 
 For chapters where the layout matters (cross-page splits, custom callouts, side-by-side comparisons), write TSX directly — the parser doesn't expose enough of the component library to compose those. See [add-a-page](add-a-page.md).
 
