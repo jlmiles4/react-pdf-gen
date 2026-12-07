@@ -46,7 +46,7 @@ The `keyword` color applies to an exact allowlist (`KEYWORDS` in [`syntaxHighlig
 - **Literals:** `true` `false` `null` `undefined`
 - **react-pdf prop names (so they color like keywords in JSX):** `style` `wrap` `fixed` `render` `size` `key`
 
-Any identifier not in this set is `default` text. To make a new word highlight as a keyword, add it to `KEYWORDS`.
+Words matched by the tokenizer's word pattern that are not in this set become `default` text. Identifiers inside strings or comments retain the enclosing token's color. To make a new matched word highlight as a keyword, add it to `KEYWORDS`.
 
 ## Limitations to know
 

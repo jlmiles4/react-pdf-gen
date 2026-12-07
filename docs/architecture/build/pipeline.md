@@ -27,7 +27,7 @@ Fonts register as a side effect of importing `Document.tsx` (which imports `./fo
 4. Pass 2: re-renders. `src/pages/02-toc/01-toc.tsx` reads `toc-positions.json` via `src/tocPositions.ts` and fills the page-number column.
 5. Re-extracts positions from the pass-2 PDF and fails if any chapter shifted between passes.
 6. Runs `pdfinfo` and rejects the build if the rendered page count differs from the registry length (the project's convention is one PDF page per source file), or if any page's dimensions differ from 612 × 792pt LETTER. This catches non-wrapping content that silently grows a page box. The count check alone does not prove that every individual file rendered exactly one page.
-7. Renames the validated temporary PDF to the tracked output path and logs file size and elapsed time. Exits 1 on failure, leaving the previous PDF in place.
+7. Renames the validated temporary PDF to the tracked output path and logs file size and elapsed time. Validation failures before promotion exit 1 and leave the previous PDF in place.
 
 The TOC reserves its page-number column on both passes. The second extraction checks that chapter positions stayed the same; it does not compare every visual detail of the TOC.
 
@@ -98,7 +98,7 @@ pdftoppm -png -r 200 output/react-pdf-ai-builders-guide.pdf output/pages/page
 
 Defaults:
 - DPI: `200` (override via `./scripts/export-pages.sh 150` for faster/smaller output, or `300` for print-quality verification).
-- Output: `output/pages/page-NN.png`, one file per PDF page, zero-padded numbering.
+- Output: one `output/pages/page-NN.png` per PDF page. The numbering is zero-padded to the number of digits in the PDF page count (for example, `page-01.png` in the current book).
 - The script clears existing `page-*.png` files before re-exporting, requires both `pdftoppm` and `pdfinfo`, and verifies that the PNG count matches the PDF page count. Missing tools, zero output, or a count mismatch make the export fail.
 
 ## Stage 3: combined (`pnpm pipeline`)

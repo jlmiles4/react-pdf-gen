@@ -45,7 +45,7 @@ Runs `bash scripts/export-pages.sh`. Calls `pdftoppm -png -r 200 output/react-pd
 
 ## `pnpm dev`
 
-Runs `tsx watch` on `scripts/dev.ts` with the source tree and authored Markdown file included. Each relevant change starts a fresh watched process, re-syncs `src/registry.ts`, then runs the two-pass build directly. New, renamed, or deleted page files and manifest changes are therefore picked up without restarting watch mode. There is no live reload for the PDF viewer — open `output/react-pdf-ai-builders-guide.pdf` in a viewer that auto-reloads on file change (Skim, Zathura), or re-open after each rebuild.
+Runs `tsx watch` on `scripts/dev.ts` with the source tree and authored Markdown file included. Each relevant change starts a fresh watched process, re-syncs `src/registry.ts`, then runs the two-pass build directly. New, renamed, or deleted page files and manifest changes are therefore picked up without restarting watch mode. There is no live reload for the PDF viewer; configure a viewer to reload changed files, or re-open the PDF after each rebuild.
 
 ## `pnpm typecheck`
 

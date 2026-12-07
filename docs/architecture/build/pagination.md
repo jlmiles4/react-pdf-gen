@@ -31,7 +31,7 @@ When you build a new layout primitive that includes a colored background or a le
 
 `minPresenceAhead={N}` on a `<View>` hints that up to N points of following content should remain with it. On a wrapping page, react-pdf considers the element's end, following non-fixed siblings, and whether moving it would improve its presence. `SectionHeading` carries `minPresenceAhead={40}` for wrapping contexts, but the project's default `ContentPage wrap={false}` cannot create a next page; there, heading placement is controlled by fitting the authored page or splitting it into another source file.
 
-Raise the value (~60) for headings that are followed by tall mandatory content (a banner, a code block). Lower values rarely help.
+Adjust the value for the content that should stay with the heading, then render and inspect the result.
 
 ## Fixed headers and footers
 
@@ -46,4 +46,4 @@ Raise the value (~60) for headings that are followed by tall mandatory content (
 
 ## Visual review loop
 
-After any layout change run `pnpm pipeline` and open the affected PNGs in `output/pages/`. The PNG export is the fastest way to spot pagination problems — issues that look fine in a PDF viewer (where the eye fills in continuity) jump out as obviously broken on a single-page raster.
+After any layout change run `pnpm pipeline` and open the affected PNGs in `output/pages/`. Review each changed page for clipped content, orphaned headings, split callouts, and inconsistent spacing.

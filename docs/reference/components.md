@@ -6,7 +6,7 @@ Every component lives in `src/components/` and is re-exported from `src/componen
 
 ### `ContentPage`
 
-[`src/components/ContentPage.tsx`](../../src/components/ContentPage.tsx) — standard LETTER page with shared page styles, fixed `<Header>` and fixed `<Footer>`. The `wrap` prop is plumbed through to the underlying `<Page>` and defaults to `false`, enforcing the **one source file = one PDF page** convention. Non-wrapping overflow can enlarge the physical page box; the build's `pdfinfo` guard rejects any page that is not uniform LETTER size.
+[`src/components/ContentPage.tsx`](../../src/components/ContentPage.tsx) — standard LETTER page with shared page styles, fixed `<Header>` and fixed `<Footer>`. The `wrap` prop is plumbed through to the underlying `<Page>` and defaults to `false`, supporting the **one source file = one PDF page** convention. The build checks the total page count, not the output of each source file. Non-wrapping overflow can enlarge the physical page box; the build's `pdfinfo` guard rejects any page that is not uniform LETTER size.
 
 ```tsx
 <ContentPage sectionTitle="Introduction" wrap={false}>
@@ -259,7 +259,7 @@ const [partOne] = loadMarkdownDemoParts();   // 03-supported-elements uses [, pa
 <CheckIcon size={iconSize.sm} color={colors.success} />
 ```
 
-Pass sizes through the `iconSize` token (`xs`/`sm`/`callout`/`md`/`lg`/`xl`) — see [theme tokens reference](theme-tokens.md#icon-sizes). Use SVG icons rather than emoji in this project: the registered Inter files do not provide emoji glyphs, and `src/fonts.ts` does not register an emoji image source.
+Pass sizes through the `iconSize` token (`xs`/`sm`/`callout`/`md`/`lg`/`xl`) — see [theme tokens reference](theme-tokens.md#icon-sizes). Use SVG icons rather than relying on emoji: Inter includes some monochrome symbols, but `src/fonts.ts` does not register an emoji image source.
 
 ### `Icon`
 

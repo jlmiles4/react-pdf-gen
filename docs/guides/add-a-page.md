@@ -119,4 +119,4 @@ If a fixed page is balanced awkwardly, see [pagination](../architecture/build/pa
 - Import styles only from `../../styles/shared` and tokens only from `../../styles/theme`. Use named tokens for reusable decisions (`colors.accent[500]`, not `'#F0A000'`); a one-off structural dimension may use a named local constant rather than a literal scattered through JSX.
 - Reuse components from `src/components/`. If a visual pattern repeats, promote it to a component instead of duplicating local styles.
 - Pair every `fontFamily` with a `fontWeight` token (`fontWeight.regular`, `fontWeight.semibold`, `fontWeight.bold`) — never inline literals like `fontWeight: 700 as const`. An unavailable weight uses directional fallback within the requested style, so tokens keep the rendered hierarchy intentional.
-- Use SVG icons from `src/components/Icons.tsx` sized via `iconSize.*` tokens, never emoji — Inter doesn't ship emoji glyphs and `pdftoppm` won't pull them from the system.
+- Use SVG icons from `src/components/Icons.tsx` sized via `iconSize.*` tokens; avoid emoji, whose appearance depends on available glyphs and the renderer.
